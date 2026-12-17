@@ -1,0 +1,32 @@
+name: Lab Job
+run-name: Lab ${{ inputs.action }} ${{ inputs.job_id }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Slurm operation
+        required: true
+        type: choice
+        options: [list, status, logs, cancel]
+      job_id:
+        description: Slurm job ID (required except for list)
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  job:
+    if: github.event.repository.visibility == 'private'
+    runs-on: [self-hosted, lab-gpu]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - name: Manage Slurm job
+        env:
+          ACTION: ${{ inputs.action }}
+          JOB_ID: ${{ inputs.job_id }}
+        run: python3 scripts/lab-job.py "$ACTION" "$JOB_ID"
