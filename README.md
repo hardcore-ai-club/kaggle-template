@@ -3,7 +3,9 @@
 Hardcore AI Club の Kaggle コンペ用テンプレートです。手元の PC、研究室の GPU、Google Colab で同じ Python スクリプトと設定を使えます。
 
 1. GitHub 上で `Use this template` → `Create a new repository` → `Private` を選び、競技用リポジトリを作成します。
-2. Windows または Linux に Git と [uv](https://docs.astral.sh/uv/getting-started/installation/) を用意し、作成したリポジトリを clone します。
+2. Windows または Linux で作成したリポジトリを clone します。
+
+[hac-core](https://github.com/hardcore-ai-club/hac-core#readme) とその前提ツール、利用するサービスの認証は設定済みとします。
 
 [公式スキル](docs/guides/setup.md#公式スキル) の `kaggle-cli` と `colab-operator` は同梱済みです。clone 先で Codex・Claude Code・Antigravity CLI を起動すれば、スキルの個別インストールは不要です。
 
@@ -25,10 +27,18 @@ uv run python -m unittest discover -s tests
 uv run python experiments/261218_smoke/run.py --config experiments/261218_smoke/custom.toml
 ```
 
-[hac-core の認証設定](docs/guides/tracking.md)を済ませ、`uv run hac doctor` で接続を確認したら、`--track` を付けて実行できます。MLflow への記録と Google Drive への `predictions.csv` 保存まで確認できます。
+[実験を記録](docs/guides/tracking.md)するには `--track` を付けます。MLflow への記録と Google Drive への `predictions.csv` 保存まで確認できます。
 
 ```bash
 uv run python experiments/261218_smoke/run.py --track
+```
+
+## コンペデータの取得
+
+[取得設定](configs/datasets.toml) にコンペ名や版を指定した Dataset を記入します。[準備ガイド](docs/guides/setup.md) に沿ってローカルでは次を実行します。Colab は [起動時に取得](docs/guides/colab.md) できます。
+
+```bash
+uv run python scripts/download_data.py
 ```
 
 ## 実験の進め方

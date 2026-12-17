@@ -11,34 +11,28 @@ clone したリポジトリのルートでエージェントを起動します�
 
 両方とも Apache License 2.0 です。更新時は両ディレクトリのスキルとライセンスを同じ版にそろえ、上の参照先も更新します。
 
-CLI 本体のインストールと認証は別途必要です。Kaggle は次の手順、Colab は [Colab ガイド](colab.md) を参照してください。
-
 ## コンペ開始とデータ入手
 
 1. コンペ規約（外部データ開示ルール・期限、チームマージ期限、提出上限、最終選択数、推論時間・GPU・ネット制限、解法公開条件）と評価指標は [競技概要](../competition/overview.md) に、`sample_submission.csv` の仕様は [データの記録](../competition/data.md) に記入します。
-2. [Kaggle CLI](https://github.com/Kaggle/kaggle-cli)（2.2.5 で構文確認）を導入して認証します。認証は `kaggle auth login` のほか、`KAGGLE_API_TOKEN`、`~/.kaggle/access_token`、従来の `~/.kaggle/kaggle.json`（`chmod 600`）が使えます。
+2. 各自でコンペの Rules に同意し、Private Dataset の利用者には Dataset ごとに閲覧権限を付けます。外部データや加工物の利用・共有条件は [データの記録](../competition/data.md) に残します。
+3. [configs/datasets.toml](../../configs/datasets.toml) の必要な行を有効にしてコミットします。左辺は `data/` からの相対パスです。`raw` には公式コンペの slug、それ以外は `external`・`processed`・`features` の下に名前を付けて版を固定します。
 
-```bash
-uv tool install -U kaggle
-kaggle auth login
-kaggle --version
+```toml
+raw = "competition-slug"
+"processed/images-v3" = "owner/images/versions/3"
+"features/embeddings-v2" = "owner/embeddings/versions/2"
 ```
 
-3. Kaggle の Web 画面でコンペの Rules に同意したあと、公式データを `data/raw/` へ取得・展開します。`data/raw/` は読み取り専用で扱い、加工済みデータ・特徴量・モデルは再生成できる形にします。
+[KaggleHub](https://github.com/Kaggle/kagglehub) で全件または必要な種類だけ取得します。Kaggle CLI の OAuth セッションを使用します。ローカルでは既存の `KAGGLE_API_TOKEN` も使えます。
 
 ```bash
-kaggle competitions files <slug>
-kaggle competitions download <slug> -p data/raw --unzip
+uv run python scripts/download_data.py
+uv run python scripts/download_data.py --only raw,features
 ```
 
-4. 外部データや事前学習済み重みは、コンペの外部データ規約とライセンスを確認して [データの記録](../competition/data.md) に出典・条件を記録してから `data/external/` へ配置します。
+同じ取得元の完了済みデータは再利用します。別の版には別の保存先を指定してください。既存ファイルは上書きしません。公式データは slug が同じなら更新を自動検出しないため、更新時は使用中のジョブがないことを確認し、旧版を退避してから再取得します。
 
-```bash
-kaggle datasets files <owner>/<dataset>
-kaggle datasets download <owner>/<dataset> -p data/external/<dataset> --unzip
-```
-
-5. 早めに小さなサンプルで学習から提出形式の生成までを通し、提出パイプラインを動かせる状態にします。
+公式データは `data/raw/` に置いて読み取り専用で扱います。早めに小さなサンプルで学習から提出形式の生成までを確認します。
 
 ## 気づきや考察のメモ
 

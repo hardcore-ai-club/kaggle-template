@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from competition import experiment_name
+from competition.datasets import CONFIG, select_data, short_token
 
 
 @contextmanager
@@ -64,6 +65,7 @@ def main():
     parser.add_argument("--gpu", choices=["T4", "L4", "G4", "A100", "H100"])
     parser.add_argument("--auth", choices=["oauth2", "adc"], default="oauth2")
     parser.add_argument("--hac", action="store_true", help="Forward hac-core and Drive credentials")
+    parser.add_argument("--data", help="all or comma-separated Kaggle data groups")
     parser.add_argument("script", type=Path)
     parser.add_argument("args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
@@ -76,6 +78,13 @@ def main():
         ["git", "archive", "--format=tar.gz", "--prefix=project/", commit, "--", ":(exclude)references"]
     )
     payload = credentials() if args.hac else {}
+    if args.data is not None:
+        config = subprocess.check_output(["git", "show", f"{commit}:{CONFIG}"], encoding="utf-8")
+        try:
+            select_data(config, args.data)
+        except ValueError as error:
+            parser.error(str(error))
+        payload.update(data=args.data, kaggle_token=short_token())
     payload.update(experiment=experiment_name(), commit=commit)
     name = "hac-" + uuid.uuid4().hex[:12]
     cli = ["colab", "--auth", args.auth]

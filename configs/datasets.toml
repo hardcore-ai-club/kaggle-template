@@ -1,0 +1,5 @@
+# data/ からの相対パスと Kaggle の取得元。使う行だけ有効にする。
+# raw = "competition-slug"
+# "external/corpus-v1" = "owner/corpus/versions/1"
+# "processed/images-v3" = "owner/images/versions/3"
+# "features/embeddings-v2" = "owner/embeddings/versions/2"

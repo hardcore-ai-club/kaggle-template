@@ -31,6 +31,13 @@ def main():
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "uv"], check=True)
     subprocess.run(["uv", "sync", "--locked"], check=True)
     env = dict(os.environ, HAC_EXPERIMENT=payload["experiment"], HAC_COMMIT=payload["commit"])
+    env.pop("KAGGLE_API_TOKEN", None)
+    if "data" in payload:
+        subprocess.run(
+            [".venv/bin/python", "scripts/download_data.py", "--only", payload["data"]],
+            env=dict(env, KAGGLE_API_TOKEN=payload.pop("kaggle_token")),
+            check=True,
+        )
     with tempfile.TemporaryDirectory() as tmp:
         if "rclone" in payload:
             install_rclone(Path(tmp))
