@@ -57,6 +57,6 @@ uv run python experiments/261218_smoke/run.py --track
 |---|---|
 | 利用ガイド | [コンペの準備と調査](docs/guides/setup.md) / [実験記録・hac-core](docs/guides/tracking.md) / [研究室 Slurm GPU](docs/guides/lab.md) / [Google Colab](docs/guides/colab.md) |
 | 競技情報 | [概要・ルール・評価指標](docs/competition/overview.md) / [データ・ライセンス](docs/competition/data.md) / [検証分割](docs/competition/validation.md) |
-| 調査メモ | `docs/research/{notebooks,discussions,papers,eda}/YYMMDD_名前.md` |
+| 気づき・考察 | [docs/research/](docs/research/) 直下に各自が自由に書くメモ |
 | 提出履歴 | [docs/submissions.md](docs/submissions.md) |
 | 共通指針・基盤 | [AGENTS.md](AGENTS.md) / [hac-core README](https://github.com/hardcore-ai-club/hac-core#readme) |

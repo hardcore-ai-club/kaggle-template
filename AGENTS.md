@@ -5,7 +5,8 @@ Hardcore AI Club の公開 Kaggle テンプレート、およびここから Pri
 ## 初動・計算資源・記録
 
 - Kaggle の操作には公式の `kaggle-cli`、Colab の操作には `colab-operator` を参照する。`.agents/skills/` と `.claude/skills/` に同じ内容を同梱している。スキル内の例でも認証値の表示や未承認の実機利用は行わない。
-- まず `README.md` と `docs/guides/setup.md` を読む。コンペ開始時は公式の Overview・Evaluation・Rules から調査を始め、規約・評価指標・データ条件・検証分割を `docs/competition/{overview,data,validation}.md`、調査メモを `docs/research/{notebooks,discussions,papers,eda}/YYMMDD_名前.md` に記録する。
+- まず `README.md` と `docs/guides/setup.md` を読む。コンペ開始時は公式の Overview・Evaluation・Rules から調査を始め、規約・評価指標・データ条件・検証分割を `docs/competition/{overview,data,validation}.md` に記録する。
+- 気づきや考察は必要に応じて `docs/research/` 直下に自由に書く。関連する資料や実験があれば `references/` や `experiments/` にリンクする。
 - 計算資源はまず手元の CPU で小さく確認してから GPU へ移る。実行前に対応する `docs/guides/{tracking,lab,colab}.md` を確認する。研究室 Slurm GPU は GitHub Actions のワークフロー経由でのみ実行する。
 - 検証したい問いごとに `experiments/YYMMDD_short_name/` を作り、コードと設定を置く。seed・fold・パラメータ違いは同じフォルダにまとめる。
 - 各実験の `README.md` に仮説、派生元、再現コマンド、代表的な Run ID（追跡なしなら「未記録」）・CV/LB・考察（失敗理由を含む）を残し、提出結果は `docs/submissions.md` に追記する。引き継ぎ時はブランチまたはコミット SHA、Run ID、再現コマンドを明記する。

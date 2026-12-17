@@ -40,13 +40,19 @@ kaggle datasets download <owner>/<dataset> -p data/external/<dataset> --unzip
 
 5. 早めに小さなサンプルで学習から提出形式の生成までを通し、提出パイプラインを動かせる状態にします。
 
+## 気づきや考察のメモ
+
+[docs/research/](../research/) 直下に、各自が大事だと思ったことを自由に書きます。ファイル名も書式も自由です。複数の資料や実験を見比べて気づいたことを、一つのメモにまとめても構いません。
+
+たとえば `group_overlap.md` に、こんな一段落を残せます。
+
+```md
+[Discussion](../../references/discussions/123456.json) で指摘されたグループの重複が
+[ベースライン](../../experiments/261218_baseline/) にもありそう。次は同じグループが
+学習と検証にまたがらないように分けて、CV がどれだけ変わるか見たい。
+```
+
 ## 公開 Notebook・Discussion・論文の調査
-
-[調査メモ](../research/)はテーマごとに `YYMMDD_短い名前.md` を作ります。公開 Notebook は `notebooks/`、Discussion は `discussions/`、論文は `papers/`、自分たちの分析は `eda/` に置きます。たとえば `eda/261218_group_overlap.md` に、グループの重複を調べた結果と分割への影響を残します。
-
-- 出典と条件（URL、参照日、版、ライセンス）
-- 分かったことと試したい仮説
-- 関連する実験フォルダへのリンク（検証した場合）
 
 ### 参考資料の保存
 
