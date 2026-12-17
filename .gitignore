@@ -36,12 +36,9 @@ id_rsa*
 id_ed25519*
 id_ecdsa*
 
-# Competition data, third-party downloads and experiment results
+# Competition data and experiment results
 /data
 /outputs
-/references/*
-!/references/notebooks/
-!/references/papers/
 /submissions
 mlruns/
 mlartifacts/

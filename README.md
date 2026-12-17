@@ -42,7 +42,7 @@ uv run python experiments/261218_smoke/run.py --track
 | `experiments/` | 問い単位の実験フォルダ（サンプルは `experiments/261218_smoke/`） |
 | `src/competition/` | 共通パッケージ（`experiment_name()` を提供。共通化したい処理ができたときだけ拡張） |
 | `notebooks/` | EDA・試行錯誤用のノートブック |
-| [references/](docs/guides/setup.md#参考資料の保存) | チームで共有できる公開 Notebook と論文 PDF（`local/` は Git 管理外） |
+| [references/](docs/guides/setup.md#参考資料の保存) | 公開 Notebook・Discussion・論文 PDF を Git で共有 |
 | `scripts/` | 研究室 Slurm（`lab-submit.sh` / `lab-run.sh`）・Google Colab（`colab.py` / `colab_run.py`）用スクリプト |
 | `tests/` | `unittest` テスト |
 | `docs/` | 競技情報・調査メモ・利用ガイド・提出履歴 |
