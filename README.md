@@ -7,9 +7,11 @@ Hardcore AI Club の Kaggle コンペ用テンプレートです。手元の PC�
 
 [公式スキル](docs/guides/setup.md#公式スキル) の `kaggle-cli` と `colab-operator` は同梱済みです。clone 先で Codex・Claude Code・Antigravity CLI を起動すれば、スキルの個別インストールは不要です。
 
+共通の開発方針は [AGENTS.md](AGENTS.md) にあります。Claude Code は v2.1.277 以降を使い、読み込まれない場合は `/memory` で上位ディレクトリの `CLAUDE.md` などを確認してください。
+
 ## すぐ試す
 
-リポジトリのルートで次を実行します。初回の同期にはインターネット接続が必要です。最小確認用の実験は CPU だけで動き、データや認証情報の準備は不要です。
+リポジトリのルートで次を実行します。uv の既定は Python 3.14 です。初回の同期にはインターネット接続が必要です。最小確認用の実験は CPU だけで動き、データや認証情報の準備は不要です。
 
 ```bash
 uv sync --locked
