@@ -4,7 +4,8 @@ Hardcore AI Club の Kaggle コンペ用テンプレートです。手元の PC�
 
 1. GitHub 上で `Use this template` → `Create a new repository` → `Private` を選び、競技用リポジトリを作成します。
 2. Windows または Linux に Git と [uv](https://docs.astral.sh/uv/getting-started/installation/) を用意し、作成したリポジトリを clone します。
-3. 各メンバーは初回に [公式スキルの導入](docs/guides/setup.md#公式スキルの導入) に沿って `kaggle-cli` と `colab-operator` を設定します。下の CPU 動作確認だけなら後回しにできます。
+
+[公式スキル](docs/guides/setup.md#公式スキル) の `kaggle-cli` と `colab-operator` は同梱済みです。clone 先で Codex・Claude Code・Antigravity CLI を起動すれば、スキルの個別インストールは不要です。
 
 ## すぐ試す
 

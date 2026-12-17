@@ -2,18 +2,16 @@
 
 コマンドの `<...>` は実際の値に置き換えます。
 
-## 公式スキルの導入
+## 公式スキル
 
-各メンバーが使う端末で一度だけ、[Kaggle 公式の kaggle-cli](https://github.com/Kaggle/kaggle-cli/tree/main/skills) と [Google Colab 公式の colab-operator](https://github.com/googlecolab/google-colab-cli/tree/main/skills/colab-operator) を導入します。すでに使えるスキルの行は省略します。
+clone したリポジトリのルートでエージェントを起動します。Codex と Antigravity CLI は `.agents/skills/`、Claude Code は `.claude/skills/` から次のスキルを読み込めます。
 
-Node.js と npx が使える環境で、[skills CLI](https://github.com/vercel-labs/skills) を使ってユーザー単位でインストールします。`-a` の後には使用するエージェントだけを残してください。既存の同名スキルは上書きされます。
+- [kaggle-cli](../../.agents/skills/kaggle-cli/SKILL.md) は [Kaggle 公式版](https://github.com/Kaggle/kaggle-cli/tree/f411c226afcb8864fbf9a813b21f011ffffb0d4d/skills) のコマンドガイドと参照資料です。
+- [colab-operator](../../.agents/skills/colab-operator/SKILL.md) は [Google Colab 公式版](https://github.com/googlecolab/google-colab-cli/tree/8ba63ff1702dc15a7ac47bf68d187ca826f1d9b7/skills/colab-operator) のセッション操作ガイドです。
 
-```bash
-npx -y skills@1.11.0 add Kaggle/kaggle-cli --skill kaggle-cli -g -a codex claude-code antigravity --copy -y
-npx -y skills@1.11.0 add googlecolab/google-colab-cli --skill colab-operator -g -a codex claude-code antigravity --copy -y
-```
+両方とも Apache License 2.0 です。更新時は両ディレクトリのスキルとライセンスを同じ版にそろえ、上の参照先も更新します。
 
-新しいエージェントセッションで両方のスキルを確認します。スキルは操作ガイドです。Kaggle CLI 本体と認証は次の手順、Colab CLI は [Colab ガイド](colab.md) に沿って設定します。
+CLI 本体のインストールと認証は別途必要です。Kaggle は次の手順、Colab は [Colab ガイド](colab.md) を参照してください。
 
 ## コンペ開始とデータ入手
 
