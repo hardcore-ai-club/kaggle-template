@@ -39,7 +39,9 @@ id_ecdsa*
 # Competition data, third-party downloads and experiment results
 /data
 /outputs
-/references
+/references/*
+!/references/notebooks/
+!/references/papers/
 /submissions
 mlruns/
 mlartifacts/

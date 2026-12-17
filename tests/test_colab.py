@@ -55,7 +55,7 @@ class ColabTest(unittest.TestCase):
             patch.object(sys, "argv", ["colab.py", *options, SCRIPT, *ARGS]),
             patch.object(colab, "experiment_name", return_value="test"),
             patch.object(colab, "credentials", return_value=CREDENTIALS.copy()) as credentials,
-            patch.object(subprocess, "check_output", side_effect=["abc123\n", b"archive"]),
+            patch.object(subprocess, "check_output", side_effect=["abc123\n", b"archive"]) as git,
             patch.object(subprocess, "run", side_effect=run),
             patch.object(sys, "stdout", log),
             patch.object(sys, "stderr", log),
@@ -66,6 +66,7 @@ class ColabTest(unittest.TestCase):
             else:
                 self.assertEqual(colab.main(), 17)
 
+        self.assertIn(":(exclude)references", git.call_args.args[0])
         self.assertEqual(credentials.called, use_hac)
         self.assertEqual("colab sessions" in log.getvalue(), use_hac)
         commands = [argv[3] for argv, _ in calls]

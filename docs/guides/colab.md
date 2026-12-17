@@ -20,7 +20,7 @@ uv run python scripts/colab.py --gpu T4 --hac experiments/261218_smoke/run.py --
 ```
 
 - `--gpu`（`T4` / `L4` / `G4` / `A100` / `H100`）省略時は CPU 実行、`--auth adc` は設定済み利用者向けの任意指定です。
-- 内部で `colab new` / `colab ssh` / `colab stop` を使い、`HEAD` の `git archive` を送ります。アーカイブには `HEAD` で Git 追跡されているファイルすべてが含まれ、対象外になるのは未追跡ファイル（`data/`・`outputs/`・ローカル認証ファイル等）と未コミットの変更だけです。
+- 内部で `colab new` / `colab ssh` / `colab stop` を使い、`HEAD` の `git archive` を送ります。`references/`、未追跡ファイル、未コミットの変更は転送しません。
 - `--hac` 指定時だけ、チーム共通 4 変数＋`HAC_USER`（必須）＋指定 rclone の Google Drive OAuth 1 リモート分を SSH 標準入力で渡します。信頼できるコミットだけを実行し、引数やログに秘密値を出さないでください。
 - ログは手元の標準出力・標準エラーに表示され、成否は終了コードで確認します（実行中の確認は `colab status -s <name>`）。
 - 通常終了時は失敗しても VM を解放します。強制停止や通信断で残った場合は `colab sessions` で確認し、自分の対象だけ `colab stop -s <name>` で止めます。解放時に VM 内の未保存ファイルは失われます。

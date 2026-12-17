@@ -73,7 +73,7 @@ def main():
         parser.error("Expected a relative Python script path")
     subprocess.run(["git", "cat-file", "-e", f"{commit}:{args.script.as_posix()}"], check=True)
     archive = subprocess.check_output(
-        ["git", "archive", "--format=tar.gz", "--prefix=project/", commit]
+        ["git", "archive", "--format=tar.gz", "--prefix=project/", commit, "--", ":(exclude)references"]
     )
     payload = credentials() if args.hac else {}
     payload.update(experiment=experiment_name(), commit=commit)
