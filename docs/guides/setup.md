@@ -2,6 +2,19 @@
 
 コマンドの `<...>` は実際の値に置き換えます。
 
+## 公式スキルの導入
+
+各メンバーが使う端末で一度だけ、[Kaggle 公式の kaggle-cli](https://github.com/Kaggle/kaggle-cli/tree/main/skills) と [Google Colab 公式の colab-operator](https://github.com/googlecolab/google-colab-cli/tree/main/skills/colab-operator) を導入します。すでに使えるスキルの行は省略します。
+
+Node.js と npx が使える環境で、[skills CLI](https://github.com/vercel-labs/skills) を使ってユーザー単位でインストールします。`-a` の後には使用するエージェントだけを残してください。既存の同名スキルは上書きされます。
+
+```bash
+npx -y skills@1.11.0 add Kaggle/kaggle-cli --skill kaggle-cli -g -a codex claude-code antigravity --copy -y
+npx -y skills@1.11.0 add googlecolab/google-colab-cli --skill colab-operator -g -a codex claude-code antigravity --copy -y
+```
+
+新しいエージェントセッションで両方のスキルを確認します。スキルは操作ガイドです。Kaggle CLI 本体と認証は次の手順、Colab CLI は [Colab ガイド](colab.md) に沿って設定します。
+
 ## コンペ開始とデータ入手
 
 1. コンペ規約（外部データ開示ルール・期限、チームマージ期限、提出上限、最終選択数、推論時間・GPU・ネット制限、解法公開条件）と評価指標は [競技概要](../competition/overview.md) に、`sample_submission.csv` の仕様は [データの記録](../competition/data.md) に記入します。
@@ -50,6 +63,14 @@ kaggle datasets download <owner>/<dataset> -p data/external/<dataset> --unzip
 著者・URL・版・ライセンス・変更内容は関連する調査メモか資料に添える `SOURCE.md` に記録します。[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) の場合はライセンス全文と必要な著作権表示・NOTICE を残し、出力を除いたことを Notebook 内にも明記します。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の論文は著者名、出典、ライセンスへのリンク、変更の有無を記載します。
 
 メンバーへの共有可否が不明な場合は、URL と自分たちの要約を `docs/research/` で共有します。外部コードは実行前に内容・依存関係・外部データ・評価リークを確認します。
+
+### 複数件の取得
+
+Kaggle CLI 2.2.5 では一覧と本文の取得を分けます。複数件を調べるときは、下の `list` に `--format json` を付けて候補を取得し、選んだ Notebook ごとに `pull`、Discussion ごとに `topics show` を繰り返します。`--page-size` は一覧の件数で、本文をまとめて保存する指定ではありません。
+
+エージェントへの依頼例
+
+> 対象コンペの投票数上位10件の公開 Notebook と上位10件の Discussion を公式 CLI で調べてください。共有できるものを下の手順で順に保存し、同じ版の Notebook はスキップしてください。取得できなかった資料は URL と理由を報告してください。ダウンロードしたコードは実行しないでください。
 
 ### 取得例
 

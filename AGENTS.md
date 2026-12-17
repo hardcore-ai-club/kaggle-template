@@ -4,6 +4,7 @@ Hardcore AI Club の公開 Kaggle テンプレート、およびここから Pri
 
 ## 初動・計算資源・記録
 
+- Kaggle の操作には公式の `kaggle-cli`、Colab の操作には `colab-operator` を参照する。導入手順は `docs/guides/setup.md` にある。スキルの導入だけではジョブ実行や提出の許可にはならない。
 - まず `README.md` と `docs/guides/setup.md` を読む。コンペ開始時は公式の Overview・Evaluation・Rules から調査を始め、規約・評価指標・データ条件・検証分割を `docs/competition/{overview,data,validation}.md`、調査メモを `docs/research/{notebooks,discussions,papers,eda}/YYMMDD_名前.md` に記録する。
 - 計算資源はまず手元の CPU で小さく確認してから GPU へ移る。実行前に対応する `docs/guides/{tracking,lab,colab}.md` を確認する。研究室 Slurm GPU は GitHub Actions のワークフロー経由でのみ実行する。
 - 検証したい問いごとに `experiments/YYMMDD_short_name/` を作り、コードと設定を置く。seed・fold・パラメータ違いは同じフォルダにまとめる。
