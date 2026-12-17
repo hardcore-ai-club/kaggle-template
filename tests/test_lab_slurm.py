@@ -19,7 +19,6 @@ class LabSlurmTest(unittest.TestCase):
         self.bin = self.home / ".local/bin"
         self.bin.mkdir(parents=True)
         self.runs = self.home / ".local/share/hac-lab/runs/42"
-        self.cancelled = root / "cancelled"
         origin = root / "origin"
         origin.mkdir()
         self.git(origin, "init", "-q")
@@ -50,11 +49,8 @@ class LabSlurmTest(unittest.TestCase):
             echo "${MOCK_ID};mock-cluster"
             """,
         )
-        self.mock("squeue", 'cat "$HOME/active"')
         self.mock("sacct", 'cat "$HOME/history"')
-        self.mock("scancel", 'echo "$@" > "$CANCELLED"')
         (self.home / "history").touch()
-        (self.home / "active").touch()
         self.mock(
             "uv",
             """
@@ -104,12 +100,8 @@ class LabSlurmTest(unittest.TestCase):
                 MOCK_MODE=mode,
                 MOCK_ID=getattr(self, "job_id", "123"),
                 GITHUB_STEP_SUMMARY=str(self.home / "summary"),
-                CANCELLED=str(self.cancelled),
             ),
         )
-
-    def manage(self, action, job=""):
-        return self.invoke(sys.executable, SCRIPTS / "lab-job.py", action, job)
 
     def submit(self, args=None):
         result = self.invoke("bash", SCRIPTS / "lab-submit.sh", arguments=args)
@@ -120,63 +112,33 @@ class LabSlurmTest(unittest.TestCase):
 
     def test_queue_keeps_each_checkout(self):
         first, a = self.submit()
-        (self.home / "history").write_text(f"123|{first}|RUNNING|0:0|01:00\n")
+        (self.home / "history").write_text(f"123|{first}|RUNNING|0:0\n")
         self.job_id = "124"
-        second, b = self.submit()
+        _, b = self.submit()
         self.assertNotEqual(a, b)
-        (self.home / "active").write_text(
-            f"123|{first}|RUNNING|01:00|node\n124|{second}|PENDING|0:00|QOSMaxGRESPerUser\n"
-        )
-        listing = self.manage("list")
-        self.assertIn("RUNNING", listing.stdout)
-        self.assertIn("PENDING", listing.stdout)
         for run in (a, b):
             self.assertEqual(
                 self.git(run / "repo", "rev-parse", "HEAD").strip(), self.sha
             )
-        self.assertEqual(self.manage("cancel", "124").returncode, 0)
-        self.assertIn(f"--name {second} 124", self.cancelled.read_text())
 
-    def test_interrupted_submission(self):
-        name, folder = self.submit()
-        marker = folder / "job_id"
-        marker.write_text("")
-        active = self.home / "active"
-        row = f"123|{name}|PENDING|0:00|Priority\n"
-        active.write_text(row + f"456|{name}|RUNNING|0:05|node\n")
-        self.assertNotEqual(self.manage("cancel", "123").returncode, 0)
-        self.assertEqual(marker.read_text(), "")
-        active.write_text(row)
-        self.assertIn("PENDING", self.manage("list").stdout)
-        self.assertEqual(marker.read_text().strip(), "123")
-        self.assertEqual(self.manage("cancel", "123").returncode, 0)
-
-    def test_async_and_controls(self):
+    def test_invalid_arguments(self):
         bad = self.invoke("bash", SCRIPTS / "lab-submit.sh", arguments={"bad": 1})
         self.assertNotEqual(bad.returncode, 0)
         self.assertFalse((self.home / "name").exists())
+
+    def test_cleanup_requires_matching_receipt(self):
         name, folder = self.submit()
-        self.assertFalse((folder / "slurm.log").exists())
-        active = self.home / "active"
-        active.write_text(
-            f"123|{name}|PENDING|0:00|Priority\n456|hac-43-abcdefgh|RUNNING|1:00|node\n789|{name}|PENDING|0:00|Priority\n"
-        )
-        listing = self.manage("list")
-        self.assertIn("PENDING", listing.stdout)
-        self.assertNotIn("456", listing.stdout)
-        for job in ("", "456", "789", "123,456", "-1"):
-            for action in ("status", "logs", "cancel"):
-                self.assertNotEqual(self.manage(action, job).returncode, 0)
-        self.assertFalse(self.cancelled.exists())
-        self.assertNotEqual(self.manage("logs", "123").returncode, 0)
-        (folder / "slurm.log").write_text("::error::test\n")
-        self.assertIn("[slurm] ::error::test", self.manage("logs", "123").stdout)
-        self.assertEqual(self.manage("cancel", "123").returncode, 0)
-        self.assertIn(f"--name {name} 123", self.cancelled.read_text())
-        active.write_text("")
-        (self.home / "history").write_text(f"123|{name}|CANCELLED|0:15|00:01\n")
-        self.assertIn("CANCELLED", self.manage("status", "123").stdout)
-        self.assertNotEqual(self.manage("cancel", "123").returncode, 0)
+        for receipt, reported in [
+            ("", name),
+            ("456", name),
+            ("123", "hac-43-abcdefgh"),
+        ]:
+            (folder / "job_id").write_text(receipt)
+            (self.home / "history").write_text(f"123|{reported}|COMPLETED|0:0\n")
+            self.assertEqual(
+                self.invoke(sys.executable, SCRIPTS / "lab-cleanup.py").returncode, 0
+            )
+            self.assertTrue((folder / "repo").is_dir())
 
     def test_batch_and_deferred_cleanup(self):
         args = ["--track", "a b", "", "line\nbreak", "$(exit 2)"]
@@ -203,8 +165,13 @@ class LabSlurmTest(unittest.TestCase):
                 for state in ("RUNNING|0:0", "FAILED|1:0", "COMPLETED|0:0"):
                     if mode == "failed" and state.startswith("COMPLETED"):
                         break
-                    (self.home / "history").write_text(f"123|{name}|{state}|00:01\n")
-                    self.assertEqual(self.manage("list").returncode, 0)
+                    (self.home / "history").write_text(f"123|{name}|{state}\n")
+                    self.assertEqual(
+                        self.invoke(
+                            sys.executable, SCRIPTS / "lab-cleanup.py"
+                        ).returncode,
+                        0,
+                    )
                     clean = state == "COMPLETED|0:0" and mode in (
                         "absent",
                         "empty",
@@ -213,7 +180,10 @@ class LabSlurmTest(unittest.TestCase):
                     self.assertEqual((folder / "repo").exists(), not clean)
                     self.assertTrue(log.exists())
                 os.utime(folder, (1, 1))
-                self.assertEqual(self.manage("list").returncode, 0)
+                self.assertEqual(
+                    self.invoke(sys.executable, SCRIPTS / "lab-cleanup.py").returncode,
+                    0,
+                )
                 self.assertEqual(
                     folder.exists(), mode in ("failed", "symlink", "pending")
                 )

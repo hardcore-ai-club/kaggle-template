@@ -24,6 +24,20 @@ class SmokeTest(unittest.TestCase):
             copied = shutil.copytree(source, Path("261219_baseline"))
             main = runpy.run_path(str(copied / "run.py"))["main"]
             marker = Path("outputs/.saved")
+            with (
+                patch("random.Random", side_effect=ValueError("training failed")),
+                self.assertRaisesRegex(ValueError, "training failed"),
+            ):
+                main()
+            self.assertEqual(
+                hac.start_run.call_args.kwargs["tags"]["slurm.job_id"], "123"
+            )
+            self.assertIs(
+                hac.start_run.return_value.__exit__.call_args.args[0], ValueError
+            )
+            hac.save_artifact.assert_not_called()
+            self.assertFalse(marker.exists())
+
             hac.save_artifact.side_effect = OSError("upload failed")
             with self.assertRaises(OSError):
                 main()
@@ -33,7 +47,9 @@ class SmokeTest(unittest.TestCase):
             hac.save_artifact.side_effect = None
             main()
             self.assertEqual(hac.start_run.call_args.args[0], "demo")
-            self.assertEqual(hac.start_run.call_args.kwargs["run_name"], "261219_baseline")
+            self.assertEqual(
+                hac.start_run.call_args.kwargs["run_name"], "261219_baseline"
+            )
             self.assertFalse(marker.exists())
             self.assertEqual(len(list(Path("outputs").glob("*/predictions.csv"))), 2)
             Path("outputs").rename("previous")

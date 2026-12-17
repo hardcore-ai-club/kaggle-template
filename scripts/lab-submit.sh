@@ -12,7 +12,7 @@ base="$HOME/.local/share/hac-lab"
 [[ "$GITHUB_REPOSITORY_ID" =~ ^[0-9]+$ ]]
 runs="$base/runs/$GITHUB_REPOSITORY_ID"
 mkdir -p -- "$runs"
-python3 "$(dirname "$batch_script")/lab-job.py" cleanup || echo "::warning::Skipped cleanup"
+python3 "$(dirname "$batch_script")/lab-cleanup.py" || echo "::warning::Skipped cleanup"
 
 run_dir=$(mktemp -d "$runs/run.XXXXXXXX")
 printf 'Run directory: %s\n' "$run_dir"
