@@ -1,0 +1,50 @@
+name: Lab Slurm GPU
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: Full commit SHA to run
+        required: true
+        type: string
+      script:
+        description: Python script relative to the repository root
+        required: true
+        type: string
+        default: examples/smoke.py
+      args_json:
+        description: JSON array of string arguments
+        required: true
+        type: string
+        default: '["--track"]'
+
+permissions:
+  contents: read
+
+jobs:
+  gpu:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.repository_owner == 'hardcore-ai-club' &&
+      github.event.repository.visibility == 'private' &&
+      github.event.repository.fork == false &&
+      vars.LAB_RUNNER_LABEL != ''
+    runs-on: [self-hosted, "${{ vars.LAB_RUNNER_LABEL }}"]
+    steps:
+      - name: Validate commit SHA
+        env:
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+        run: |
+          [[ "$COMMIT_SHA" =~ ^[0-9a-fA-F]{40}$ ]]
+      - name: Fetch experiment commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit_sha }}
+          persist-credentials: false
+      - name: Submit and monitor Slurm job
+        env:
+          COMMIT_SHA: ${{ inputs.commit_sha }}
+          PYTHON_SCRIPT: ${{ inputs.script }}
+          ARGS_JSON: ${{ inputs.args_json }}
+          HAC_USER: ${{ github.actor }}
+        run: exec bash scripts/lab-submit.sh

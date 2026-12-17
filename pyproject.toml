@@ -1,0 +1,12 @@
+[project]
+name = "competition"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["hac-core"]
+
+[tool.uv.sources]
+hac-core = { git = "https://github.com/hardcore-ai-club/hac-core.git" }
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
