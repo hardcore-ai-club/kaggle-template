@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from scripts import colab, colab_run
 
-SCRIPT = "examples/smoke.py"
+SCRIPT = "experiments/261218_smoke/run.py"
 ARGS = ["--label", "spaces and $shell; characters", "--hac"]
 CREDENTIALS = {
     "env": {"CF_ACCESS_CLIENT_SECRET": "dummy-secret"},

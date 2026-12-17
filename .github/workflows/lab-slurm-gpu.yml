@@ -11,7 +11,7 @@ on:
         description: Python script relative to the repository root
         required: true
         type: string
-        default: examples/smoke.py
+        default: experiments/261218_smoke/run.py
       args_json:
         description: JSON array of string arguments
         required: true

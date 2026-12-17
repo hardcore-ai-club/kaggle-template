@@ -4,23 +4,24 @@ Hardcore AI Club の公開 Kaggle テンプレート、およびここから Pri
 
 ## 初動・計算資源・記録
 
-- まず `README.md` と `docs/guide.md` を読む。コンペ開始時は公式の Overview・Evaluation・Rules から調査を始め、規約・評価指標・データ条件・検証分割を `docs/competition.md`、調査メモを `docs/survey.md` に記録する。
-- 計算資源はまず手元の CPU で小さく確認してから GPU へ移る。研究室 Slurm GPU は GitHub Actions のワークフロー経由でのみ実行する。
-- 共有したい実験は `docs/experiments.md` に Run ID（`--track` なしの試行は「未記録」と再現コマンド）・CV/LB・考察（失敗理由を含む）を残し、提出結果は `docs/submissions.md` に追記する。引き継ぎ時はブランチまたはコミット SHA、Run ID、再現コマンドを明記する。
+- まず `README.md` と `docs/guides/setup.md` を読む。コンペ開始時は公式の Overview・Evaluation・Rules から調査を始め、規約・評価指標・データ条件・検証分割を `docs/competition/{overview,data,validation}.md`、調査メモを `docs/research/{notebooks,discussions,papers,eda}/YYMMDD_名前.md` に記録する。
+- 計算資源はまず手元の CPU で小さく確認してから GPU へ移る。実行前に対応する `docs/guides/{tracking,lab,colab}.md` を確認する。研究室 Slurm GPU は GitHub Actions のワークフロー経由でのみ実行する。
+- 検証したい問いごとに `experiments/YYMMDD_short_name/` を作り、コードと設定を置く。seed・fold・パラメータ違いは同じフォルダにまとめる。
+- 各実験の `README.md` に仮説、派生元、再現コマンド、代表的な Run ID（追跡なしなら「未記録」）・CV/LB・考察（失敗理由を含む）を残し、提出結果は `docs/submissions.md` に追記する。引き継ぎ時はブランチまたはコミット SHA、Run ID、再現コマンドを明記する。
 
 ## 設計・構成・テスト
 
 - Private リポジトリに派生して使う軽量テンプレートであり、実験の自由を優先する。`train`、`predict`、`evaluate` の構成は実験ごとに自由とし、依頼がない限り共通フレームワークや過剰な抽象化を押し付けない。
-- 不要なファイルや過剰なルールを増やさず、複数実験で繰り返し使う処理だけを `src/competition/`（`features/`・`models/` を含む）へ寄せる。
+- 不要なファイルや過剰なルールを増やさず、複数実験で繰り返し使う処理だけを `src/competition/`へ寄せる。
 - `src/competition/__init__.py` の `experiment_name()` を `uv` 環境から `from competition import experiment_name` で import できる状態を保つ（`HAC_EXPERIMENT` 優先、未指定時は `origin` リポジトリ名、取得不可時は作業フォルダ名）。
 - `data/{raw,external,processed,features}` と `outputs/` は Git 管理外とし、必要時に作成する。`data/raw/` は読み取り専用で扱い、並行作業では出力先を run 単位のディレクトリに分ける。
 - 研究室 Slurm GPU では、終了コード `0` で成功し、かつ「`outputs/` が存在しないか空」または「保存完了後に Python が通常ファイル `outputs/.saved` を作成した」のいずれかを満たす場合に限り作業ディレクトリとログを片付ける。未保存の成果物がある状態で `outputs/.saved` を作ったり `outputs/` を削除したりしない。
-- 共通コード（`src/competition/`、前処理、評価指標、検証分割など）を変更したら `tests/` を更新し、`uv sync --locked`、`uv run python examples/smoke.py`、`uv run python -m unittest discover -s tests` を通す。実験ごとの使い捨てスクリプトすべてにテストを強制しない。
+- 共通コード（`src/competition/`、前処理、評価指標、検証分割など）を変更したら `tests/` を更新し、`uv sync --locked`、`uv run python experiments/261218_smoke/run.py`、`uv run python -m unittest discover -s tests` を通す。実験ごとの使い捨てスクリプトすべてにテストを強制しない。
 
 ## 競技ルール・第三者ライセンス・Git
 
 - コンペ規約（外部データ開示ルール・期限、提出回数上限、コードコンペの推論時間・ネット制限、賞金や解法公開の条件）を守る。
-- 外部データ・事前学習済み重み・公開 Notebook のコードを取り込む前に、ライセンス・利用許諾・依存・評価リークを確認し、出典と条件を `docs/competition.md` や `docs/survey.md` に記録する。
+- 外部データ・事前学習済み重み・公開 Notebook のコードを取り込む前に、ライセンス・利用許諾・依存・評価リークを確認し、出典と条件を `docs/competition/data.md` や `docs/research/` に記録する。
 - Git は `main` が動く状態を保ち、共有コードや検証分割の変更は短いブランチや PR で共有する。実験試行は各自ブランチで自由に進め、データ・大容量出力・認証ファイルはコミットしない。
 
 ## 実験管理・秘密情報・実機利用

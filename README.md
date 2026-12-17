@@ -1,52 +1,59 @@
 # kaggle-template
 
-Hardcore AI Club の Kaggle コンペ用テンプレートです。手元の PC、研究室の GPU、Google Colab で同じ Python スクリプトと実験設定を使えます。
+Hardcore AI Club の Kaggle コンペ用テンプレートです。手元の PC、研究室の GPU、Google Colab で同じ Python スクリプトと設定を使えます。
 
 1. GitHub 上で `Use this template` → `Create a new repository` → `Private` を選び、競技用リポジトリを作成します。
-2. Windows または Linux に Git と [uv](https://docs.astral.sh/uv/getting-started/installation/) を用意し、競技用リポジトリを clone します。
+2. Windows または Linux に Git と [uv](https://docs.astral.sh/uv/getting-started/installation/) を用意し、作成したリポジトリを clone します。
 
 ## すぐ試す
 
-リポジトリのルートで次のコマンドを実行します。初回の同期にはインターネット接続が必要です。実験例は CPU だけで動き、データや認証情報の準備は不要です。
+リポジトリのルートで次を実行します。初回の同期にはインターネット接続が必要です。最小確認用の実験は CPU だけで動き、データや認証情報の準備は不要です。
 
 ```bash
 uv sync --locked
-uv run python examples/smoke.py
+uv run python experiments/261218_smoke/run.py
 uv run python -m unittest discover -s tests
 ```
 
-予測結果は `outputs/smoke-*/predictions.csv` に出力されます。設定を変えて試すには `configs/smoke.toml` を `configs/custom.toml` にコピーし、`seed` や `samples` を変更します。
+予測結果は `outputs/261218_smoke-*/predictions.csv` に出力されます。設定を変えて試すには `experiments/261218_smoke/config.toml` を同じ場所に `custom.toml` としてコピーし、 `seed` や `samples` を変更し、`--config` で指定します。
 
 ```bash
-uv run python examples/smoke.py --config configs/custom.toml
+uv run python experiments/261218_smoke/run.py --config experiments/261218_smoke/custom.toml
 ```
 
-[認証設定](docs/guide.md#認証管理)を済ませたら、`uv run hac doctor` で接続を確認します。`--track` を付けて実行すると、hac-core が実験を MLflow に記録し、`predictions.csv` を Google Drive に保存します。
+[hac-core の認証設定](docs/guides/tracking.md)を済ませ、`uv run hac doctor` で接続を確認したら、`--track` を付けて実行できます。MLflow への記録と Google Drive への `predictions.csv` 保存まで確認できます。
 
 ```bash
-uv run python examples/smoke.py --track
+uv run python experiments/261218_smoke/run.py --track
 ```
+
+## 実験の進め方
+
+検証したい問い 1 つごとに `experiments/YYMMDD_short_name/` を作り、コード・設定・考察用の `README.md` をまとめます。同じ問いの `seed` や `fold` 違いは同じフォルダにまとめ、名前が重なるときは内容が分かる具体的な語を足します。
+
+たとえば、欠損フラグが効くかを調べるなら `261218_missing_flags/` にフラグの有無を比較する実行をまとめます。翌日も同じ比較を続けるならそのまま使い、補完方法の比較に移ったら `261219_imputation/` を作ります。
+
+フォルダ内部の構成（学習・予測・評価の分け方など）は自由です。判断に使った Run ID と考察は [実験ごとの README](experiments/261218_smoke/README.md) に残します。複数実験で共通化する処理ができたときだけ `src/competition/` を拡張します。
 
 ## 構成
 
-学習・予測・評価の分け方は実験ごとに決められます。複数の実験で使う処理は `src/competition/` に置きます。
-
 | パス | 役割 |
 |---|---|
-| `src/competition/` | 共通パッケージ（`__init__.py` に `experiment_name()`、配下に `features/`・`models/`） |
-| `configs/` | 設定ファイル（`configs/smoke.toml` など） |
-| `examples/` | 動作確認サンプル（`examples/smoke.py`） |
+| `experiments/` | 問い単位の実験フォルダ（サンプルは `experiments/261218_smoke/`） |
+| `src/competition/` | 共通パッケージ（`experiment_name()` を提供。共通化したい処理ができたときだけ拡張） |
 | `notebooks/` | EDA・試行錯誤用のノートブック |
 | `scripts/` | 研究室 Slurm（`lab-submit.sh` / `lab-run.sh`）・Google Colab（`colab.py` / `colab_run.py`）用スクリプト |
 | `tests/` | `unittest` テスト |
-| `docs/` | 利用ガイドと競技・調査・実験・提出の記録雛形 |
+| `docs/` | 競技情報・調査メモ・利用ガイド・提出履歴 |
 | `data/{raw,external,processed,features}/` | 競技・外部・前処理済みデータと特徴量キャッシュ（Git 管理外、必要時に作成） |
 | `outputs/` | 学習結果・重み・OOF 予測・提出ファイルの一時出力先（Git 管理外、必要時に作成） |
 
-## ガイドと関連リンク
+## ドキュメントと関連リンク
 
-コンペ開始、Kaggle CLI、認証管理、研究室 Slurm GPU・Google Colab の手順は [利用ガイド（docs/guide.md）](docs/guide.md) にまとめています。
-
-- 記録雛形は [競技概要](docs/competition.md)、[調査メモ](docs/survey.md)、[実験記録](docs/experiments.md)、[提出履歴](docs/submissions.md) を使います。
-- AI エージェント共通の作業指針は [AGENTS.md](AGENTS.md) にあります。
-- 実験管理パッケージの仕様は [hac-core README](https://github.com/hardcore-ai-club/hac-core#readme) を参照してください。
+| 分類 | 参照先 |
+|---|---|
+| 利用ガイド | [コンペの準備と調査](docs/guides/setup.md) / [実験記録・hac-core](docs/guides/tracking.md) / [研究室 Slurm GPU](docs/guides/lab.md) / [Google Colab](docs/guides/colab.md) |
+| 競技情報 | [概要・ルール・評価指標](docs/competition/overview.md) / [データ・ライセンス](docs/competition/data.md) / [検証分割](docs/competition/validation.md) |
+| 調査メモ | `docs/research/{notebooks,discussions,papers,eda}/YYMMDD_名前.md` |
+| 提出履歴 | [docs/submissions.md](docs/submissions.md) |
+| 共通指針・基盤 | [AGENTS.md](AGENTS.md) / [hac-core README](https://github.com/hardcore-ai-club/hac-core#readme) |
