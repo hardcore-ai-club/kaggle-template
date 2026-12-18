@@ -46,5 +46,5 @@ jobs:
         working-directory: experiment
         run: |
           uv tool run --isolated --no-config --python 3.14 \
-            --from "git+https://github.com/hardcore-ai-club/hac-core.git@f88a8c323277a09c2e860af152324d73e494573e" \
+            --from "git+https://github.com/hardcore-ai-club/hac-core.git@38597365c685d41f9e05e1df39fc56d40adbe2c2" \
             hac lab submit

@@ -338,7 +338,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "hac-core", extras = ["datasets"], git = "https://github.com/hardcore-ai-club/hac-core.git?rev=f88a8c323277a09c2e860af152324d73e494573e" }]
+requires-dist = [{ name = "hac-core", extras = ["datasets"], git = "https://github.com/hardcore-ai-club/hac-core.git?rev=38597365c685d41f9e05e1df39fc56d40adbe2c2" }]
 
 [[package]]
 name = "cryptography"
@@ -494,8 +494,8 @@ wheels = [
 
 [[package]]
 name = "hac-core"
-version = "0.6.0"
-source = { git = "https://github.com/hardcore-ai-club/hac-core.git?rev=f88a8c323277a09c2e860af152324d73e494573e#f88a8c323277a09c2e860af152324d73e494573e" }
+version = "0.6.1"
+source = { git = "https://github.com/hardcore-ai-club/hac-core.git?rev=38597365c685d41f9e05e1df39fc56d40adbe2c2#38597365c685d41f9e05e1df39fc56d40adbe2c2" }
 dependencies = [
     { name = "mlflow-skinny" },
     { name = "python-dotenv" },
