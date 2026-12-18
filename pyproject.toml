@@ -3,12 +3,11 @@ name = "competition"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = [
-    "hac-core",
-    "kagglehub>=1.0.3",
+    "hac-core[datasets]",
 ]
 
 [tool.uv.sources]
-hac-core = { git = "https://github.com/hardcore-ai-club/hac-core.git" }
+hac-core = { git = "https://github.com/hardcore-ai-club/hac-core.git", rev = "f88a8c323277a09c2e860af152324d73e494573e" }
 
 [build-system]
 requires = ["uv_build>=0.13,<0.14"]

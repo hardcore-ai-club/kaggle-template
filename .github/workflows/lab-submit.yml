@@ -8,7 +8,7 @@ on:
         required: false
         type: string
       script:
-        description: Python script relative to the repository root
+        description: Relative Python script path or @dataset
         required: true
         type: string
         default: experiments/261218_smoke/run.py
@@ -31,12 +31,6 @@ jobs:
           COMMIT_SHA: ${{ inputs.commit_sha || github.sha }}
         run: |
           [[ "$COMMIT_SHA" =~ ^[0-9a-fA-F]{40}$ ]]
-      - name: Fetch submission scripts from the workflow ref
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          path: control
-          sparse-checkout: scripts
-          persist-credentials: false
       - name: Fetch experiment commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,4 +44,7 @@ jobs:
           ARGS_JSON: ${{ inputs.args_json }}
           HAC_USER: ${{ github.actor }}
         working-directory: experiment
-        run: exec bash ../control/scripts/lab-submit.sh
+        run: |
+          uv tool run --isolated --no-config --python 3.14 \
+            --from "git+https://github.com/hardcore-ai-club/hac-core.git@f88a8c323277a09c2e860af152324d73e494573e" \
+            hac lab submit

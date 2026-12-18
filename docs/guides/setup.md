@@ -5,7 +5,7 @@
 ## コンペ開始とデータ入手
 
 1. コンペ規約（外部データ開示ルール・期限、チームマージ期限、提出上限、最終選択数、推論時間・GPU・ネット制限、解法公開条件）と評価指標は [競技概要](../competition/overview.md) に、`sample_submission.csv` の仕様は [データの記録](../competition/data.md) に記入します。
-2. 各自でコンペの Rules に同意し、Private Dataset の利用者には Dataset ごとに閲覧権限を付けます。外部データや加工物の利用・共有条件は [データの記録](../competition/data.md) に残します。
+2. 各自でコンペの Rules に同意し、利用する Private Dataset へのアクセスを確認します。外部データや加工物の利用・共有条件は [データの記録](../competition/data.md) に残します。
 3. [Kaggle Dataset の共有と取得](datasets.md) に沿って必要なデータを用意し、小さなサンプルで学習から提出形式の生成までを確認します。
 
 ## 考察を残すとき

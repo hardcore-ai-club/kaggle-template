@@ -1,5 +1,4 @@
 import contextlib
-import os
 import runpy
 import shutil
 import sys
@@ -10,13 +9,12 @@ from unittest.mock import MagicMock, patch
 
 
 class SmokeTest(unittest.TestCase):
-    def test_save_marker_requires_success(self):
+    def test_tracked_experiment(self):
         source = Path("experiments/261218_smoke").resolve()
         hac = MagicMock()
         with (
             tempfile.TemporaryDirectory() as tmp,
             contextlib.chdir(tmp),
-            patch.dict(os.environ, HAC_EXPERIMENT="demo", SLURM_JOB_ID="123"),
             patch.dict(sys.modules, hac_core=hac, mlflow=MagicMock()),
             patch.object(sys, "argv", ["run.py", "--track"]),
             patch("builtins.print"),
@@ -29,9 +27,6 @@ class SmokeTest(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "training failed"),
             ):
                 main()
-            self.assertEqual(
-                hac.start_run.call_args.kwargs["tags"]["slurm.job_id"], "123"
-            )
             self.assertIs(
                 hac.start_run.return_value.__exit__.call_args.args[0], ValueError
             )
@@ -44,14 +39,12 @@ class SmokeTest(unittest.TestCase):
             self.assertFalse(marker.exists())
             self.assertTrue(hac.save_artifact.call_args.args[0].is_file())
 
+            failed = hac.save_artifact.call_args.args[0]
             hac.save_artifact.side_effect = None
             main()
-            self.assertEqual(hac.start_run.call_args.args[0], "demo")
-            self.assertEqual(
-                hac.start_run.call_args.kwargs["run_name"], "261219_baseline"
-            )
+            self.assertEqual(hac.start_run.call_args.kwargs, {"run_name": "261219_baseline"})
             self.assertFalse(marker.exists())
-            self.assertEqual(len(list(Path("outputs").glob("*/predictions.csv"))), 2)
-            Path("outputs").rename("previous")
-            main()
-            self.assertTrue(marker.is_file())
+            predictions = list(Path("outputs").glob("*/predictions.csv"))
+            self.assertEqual(len(predictions), 2)
+            saved = hac.save_artifact.call_args.args[0]
+            self.assertEqual({failed, saved}, {p.resolve() for p in predictions})

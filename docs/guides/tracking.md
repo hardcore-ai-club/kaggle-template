@@ -8,19 +8,9 @@
 uv run python experiments/261218_smoke/run.py --track
 ```
 
-出力先は `outputs/<実験名>-<実行ごとの一意な文字列>/` のように実行単位で分けます。[実験例](../../experiments/261218_smoke/run.py) の `experiment_name()` は `HAC_EXPERIMENT`、`origin` のリポジトリ名、作業フォルダ名の順に Experiment 名を決めます。
+実験ごとに `outputs/` の下に新しいフォルダを作ります。[実験例](../../experiments/261218_smoke/run.py) では `hac.start_run(run_name=name)` が Experiment 名を自動で決め、`hac.save_artifact(path)` で予測を保存します。
 
-小容量のパラメータやメトリクスは標準 `mlflow` に記録します。モデル重みや OOF 予測などの大容量ファイル・フォルダだけ `hac.save_artifact` または `uv run hac save` で Google Drive へ保存します（サイズによる自動振り分けはありません）。
-
-Drive の保存先は全コンペ共通の親フォルダ `mlflow` 配下の `mlflow/<Experiment 名>/<Run ID>/<SHA256>/<ファイル名またはフォルダ名>/...` です。マイドライブの共有フォルダではアップロードした人の容量を消費するため、不要な巨大チェックポイントは保存しません。
-
-```bash
-uv run hac save <run-id> outputs/261218_smoke-xxxx/predictions.csv   # ファイル 1 件を保存
-uv run hac save <run-id> outputs/model                        # フォルダ 1 件を保存
-uv run hac list <run-id>
-uv run hac fetch <run-id> outputs/restored                    # 未作成・Git 管理外のパスへ全件復元
-uv run hac fetch <run-id> outputs/restored_model --name model # ファイルまたはトップのフォルダ 1 件を復元
-```
+研究室 GPU では、必要な成果物をすべて保存し、保存後のファイルは変更しません。未保存の出力がある作業コピーは自動回収されません。詳しくは [hac-core の実験記録と復元](https://github.com/hardcore-ai-club/hac-core/blob/main/docs/usage.md) と [研究室 GPU の自動回収](https://github.com/hardcore-ai-club/hac-core/blob/main/docs/lab.md) を参照してください。
 
 ## 考察と提出
 

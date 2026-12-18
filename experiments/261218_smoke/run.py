@@ -1,14 +1,11 @@
 """Exercise the local pipeline or, with --track, MLflow and Google Drive."""
 
 import argparse
-import os
 import random
 import tomllib
 from pathlib import Path
 from statistics import fmean
 from tempfile import mkdtemp
-
-from competition import experiment_name
 
 
 def main():
@@ -28,20 +25,12 @@ def main():
     import hac_core as hac
     import mlflow
 
-    tags = {}
-    if commit := os.getenv("HAC_COMMIT"):  # Colab receives a Git archive without .git.
-        tags = {"hac.git.commit": commit, "mlflow.source.git.commit": commit}
-    if job := os.getenv("SLURM_JOB_ID"):
-        tags["slurm.job_id"] = job
-    with hac.start_run(experiment_name(), run_name=name, tags=tags) as active_run:
+    with hac.start_run(run_name=name) as active_run:
         print(f"run_id={active_run.info.run_id}", flush=True)
         mlflow.log_params(config)
         mae, path = run(config, name)
         mlflow.log_metric("mae", mae)
         hac.save_artifact(path)
-    outputs = Path.cwd() / "outputs"
-    if job and list(outputs.iterdir()) == [path.parent]:
-        (outputs / ".saved").touch()
 
 
 def run(config, name):
