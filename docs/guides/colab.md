@@ -1,6 +1,6 @@
 # Google Colab での実行
 
-Linux または WSL のリポジトリルートで [Google Colab CLI](https://github.com/googlecolab/google-colab-cli)、`ssh`、`ssh-keygen` を使います。Colab Secrets の登録や Drive のマウントは不要です。
+Linux または WSL のリポジトリルートで [Google Colab CLI](https://github.com/googlecolab/google-colab-cli)、`ssh`、`ssh-keygen` を使います。
 
 ## 実行例
 

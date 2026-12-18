@@ -21,4 +21,3 @@ uv run python -m unittest discover -s tests
 - [コンペの準備と調査](docs/guides/setup.md) · [Dataset の共有と取得](docs/guides/datasets.md)
 - [研究室 GPU](docs/guides/lab.md) · [Google Colab](docs/guides/colab.md)
 - [実験記録と成果物の共有](docs/guides/tracking.md) · [提出履歴](docs/submissions.md)
-- [AI エージェントの開発方針](AGENTS.md)

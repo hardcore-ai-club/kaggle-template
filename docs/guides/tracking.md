@@ -27,11 +27,3 @@ uv run hac fetch <run-id> outputs/restored_model --name model # ファイルま�
 同じ問いを検証する seed・fold・パラメータ違いは同じフォルダで扱います。個々の数値は MLflow に残し、[実験の README](../../experiments/261218_smoke/README.md) には判断に使った Run ID と結論をまとめます。失敗も次の判断に役立つものを残します。追跡しなかった場合は「未記録」とし、再現コマンドと条件を添えます。
 
 提出前に `sample_submission.csv` と ID・行数・列名・欠損・並び順を照合し、提出ごとに [提出履歴](../submissions.md) へ 1 行追記します。
-
-## 困ったとき
-
-| 症状 | 確認と対処 |
-|---|---|
-| Drive 保存が途中で失敗した | 変更していない同じファイルまたはフォルダのまま、同じ Run ID で `uv run hac save <run-id> <path>` を再実行する。別内容を保存する場合は名前か Run を分ける |
-| `uv run hac fetch` が拒否される | 既存パスではなく `outputs/restored` のような未作成かつ Git 管理外のパスを指定する |
-| テストが失敗する | `uv sync --locked` で依存をそろえ、`uv run python -m unittest discover -s tests` のエラー箇所を確認する |

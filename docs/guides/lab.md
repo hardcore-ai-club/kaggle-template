@@ -1,6 +1,6 @@
 # 研究室 Slurm GPU
 
-[Lab Submit](../../.github/workflows/lab-submit.yml) は Slurm がジョブを受理したら終了します。**Actions の成功は投入成功を意味します。** 実験の進捗と結果は [MLflow](tracking.md) で確認します。SSH や Slurm Web UI は不要です。
+[Lab Submit](../../.github/workflows/lab-submit.yml) は Slurm がジョブを受理したら終了します。**Actions の成功は投入成功を意味します。** 実験の進捗と結果は [MLflow](tracking.md) で確認します。
 
 ## データの準備
 

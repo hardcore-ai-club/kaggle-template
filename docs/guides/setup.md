@@ -2,15 +2,6 @@
 
 コマンドの `<...>` は実際の値に置き換えます。
 
-## 公式スキル
-
-clone したリポジトリのルートでエージェントを起動します。Codex と Antigravity CLI は `.agents/skills/`、Claude Code は `.claude/skills/` から次のスキルを読み込めます。
-
-- [kaggle-cli](../../.agents/skills/kaggle-cli/SKILL.md) は [Kaggle 公式版](https://github.com/Kaggle/kaggle-cli/tree/f411c226afcb8864fbf9a813b21f011ffffb0d4d/skills) のコマンドガイドと参照資料です。
-- [colab-operator](../../.agents/skills/colab-operator/SKILL.md) は [Google Colab 公式版](https://github.com/googlecolab/google-colab-cli/tree/8ba63ff1702dc15a7ac47bf68d187ca826f1d9b7/skills/colab-operator) のセッション操作ガイドです。
-
-両方とも Apache License 2.0 です。更新時は両ディレクトリのスキルとライセンスを同じ版にそろえ、上の参照先も更新します。
-
 ## コンペ開始とデータ入手
 
 1. コンペ規約（外部データ開示ルール・期限、チームマージ期限、提出上限、最終選択数、推論時間・GPU・ネット制限、解法公開条件）と評価指標は [競技概要](../competition/overview.md) に、`sample_submission.csv` の仕様は [データの記録](../competition/data.md) に記入します。
