@@ -498,8 +498,8 @@ wheels = [
 
 [[package]]
 name = "hac-core"
-version = "0.2.0"
-source = { git = "https://github.com/hardcore-ai-club/hac-core.git#0f5f10bad31efd9550805de18aa907fd7845de5a" }
+version = "0.5.0"
+source = { git = "https://github.com/hardcore-ai-club/hac-core.git#727ae3fcf68d9d1f5cc25fdc6fae4e9dc14a12cd" }
 dependencies = [
     { name = "mlflow-skinny" },
     { name = "python-dotenv" },
