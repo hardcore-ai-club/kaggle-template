@@ -31,11 +31,11 @@ clone したリポジトリのルートでエージェントを起動します�
 
 | 資料 | 保存先 | 取り扱い |
 |---|---|---|
-| 公開 Notebook | `references/notebooks/<owner>/<notebook>/v<version>/` | セル出力を除き、元のライセンス表示と変更内容を残す |
+| 公開 Notebook | `references/notebooks/<owner>/<notebook>/v<version>/` | セル出力を除き、その変更を Notebook 内に明記する |
 | Discussion | `references/discussions/<topic-id>.json` | 本文・返信の転載条件が不明なら URL と要約を共有する |
 | 論文 PDF | `references/papers/<論文名やIDと版>/` | [arXiv などの配布元](https://info.arxiv.org/help/license/index.html) でその版の共有条件を確認する |
 
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) の Notebook にはライセンス全文と必要な著作権表示・NOTICE を添えます。[Kaggle 利用規約第 9 条](https://www.kaggle.com/terms) は Discussion 全体に同じライセンスを付与していません。
+[Kaggle の公開 Notebook](https://www.kaggle.com/discussions/competition-hosting/363731) は Apache 2.0 です。共有時は [ライセンス全文](https://www.apache.org/licenses/LICENSE-2.0) を添え、必要な著作権表示や NOTICE を残します。入力データや第三者のコードには別の条件が適用される場合があります。
 
 ### 複数件の取得
 
