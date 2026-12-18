@@ -35,7 +35,7 @@ uv run python experiments/261218_smoke/run.py --track
 
 ## コンペデータの取得
 
-[取得設定](configs/datasets.toml) にコンペ名や版を指定した Dataset を記入します。[準備ガイド](docs/guides/setup.md) に沿ってローカルでは次を実行します。Colab は [起動時に取得](docs/guides/colab.md) できます。
+[取得設定](configs/datasets.toml) にコンペ名や版を指定した Dataset を記入します。[Dataset の共有・取得ガイド](docs/guides/datasets.md) に沿ってローカルでは次を実行します。Colab は [起動時に取得](docs/guides/colab.md) できます。
 
 ```bash
 uv run python scripts/download_data.py
@@ -69,6 +69,6 @@ uv run python scripts/download_data.py
 |---|---|
 | 利用ガイド | [コンペの準備と調査](docs/guides/setup.md) / [実験記録・hac-core](docs/guides/tracking.md) / [研究室 Slurm GPU](docs/guides/lab.md) / [Google Colab](docs/guides/colab.md) |
 | 競技情報 | [概要・ルール・評価指標](docs/competition/overview.md) / [データ・ライセンス](docs/competition/data.md) / [検証分割](docs/competition/validation.md) |
-| 気づき・考察 | [docs/research/](docs/research/) 直下に各自が自由に書くメモ |
+| 考察 | 長い分析や後から参照したい内容は [docs/research/](docs/research/) へ。短いコメントは Discord で完結 |
 | 提出履歴 | [docs/submissions.md](docs/submissions.md) |
 | 共通指針・基盤 | [AGENTS.md](AGENTS.md) / [hac-core README](https://github.com/hardcore-ai-club/hac-core#readme) |

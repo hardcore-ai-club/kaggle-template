@@ -15,36 +15,13 @@ clone したリポジトリのルートでエージェントを起動します�
 
 1. コンペ規約（外部データ開示ルール・期限、チームマージ期限、提出上限、最終選択数、推論時間・GPU・ネット制限、解法公開条件）と評価指標は [競技概要](../competition/overview.md) に、`sample_submission.csv` の仕様は [データの記録](../competition/data.md) に記入します。
 2. 各自でコンペの Rules に同意し、Private Dataset の利用者には Dataset ごとに閲覧権限を付けます。外部データや加工物の利用・共有条件は [データの記録](../competition/data.md) に残します。
-3. [configs/datasets.toml](../../configs/datasets.toml) の必要な行を有効にしてコミットします。左辺は `data/` からの相対パスです。`raw` には公式コンペの slug、それ以外は `external`・`processed`・`features` の下に名前を付けて版を固定します。
+3. [Kaggle Dataset の共有と取得](datasets.md) に沿って必要なデータを用意し、小さなサンプルで学習から提出形式の生成までを確認します。
 
-```toml
-raw = "competition-slug"
-"processed/images-v3" = "owner/images/versions/3"
-"features/embeddings-v2" = "owner/embeddings/versions/2"
-```
+## 考察を残すとき
 
-[KaggleHub](https://github.com/Kaggle/kagglehub) で全件または必要な種類だけ取得します。Kaggle CLI の OAuth セッションを使用します。ローカルでは既存の `KAGGLE_API_TOKEN` も使えます。
+短いコメントやその場の相談は Discord で完結します。チャットでは長くなる分析や、後から参照したい判断の根拠は [docs/research/](../research/) 直下に自由な名前と書式で残します。長さや件数の決まりはありません。
 
-```bash
-uv run python scripts/download_data.py
-uv run python scripts/download_data.py --only raw,features
-```
-
-同じ取得元の完了済みデータは再利用します。別の版には別の保存先を指定してください。既存ファイルは上書きしません。公式データは slug が同じなら更新を自動検出しないため、更新時は使用中のジョブがないことを確認し、旧版を退避してから再取得します。
-
-公式データは `data/raw/` に置いて読み取り専用で扱います。早めに小さなサンプルで学習から提出形式の生成までを確認します。
-
-## 気づきや考察のメモ
-
-[docs/research/](../research/) 直下に、各自が大事だと思ったことを自由に書きます。ファイル名も書式も自由です。複数の資料や実験を見比べて気づいたことを、一つのメモにまとめても構いません。
-
-たとえば `group_overlap.md` に、こんな一段落を残せます。
-
-```md
-[Discussion](../../references/discussions/123456.json) で指摘されたグループの重複が
-[ベースライン](../../experiments/261218_baseline/) にもありそう。次は同じグループが
-学習と検証にまたがらないように分けて、CV がどれだけ変わるか見たい。
-```
+たとえば複数の実験で CV と LB がずれた理由を考察するなら、参照した `references/` の資料や `experiments/` の結果にリンクすると、後から経緯をたどれます。
 
 ## 公開 Notebook・Discussion・論文の調査
 
@@ -60,7 +37,7 @@ uv run python scripts/download_data.py --only raw,features
 
 著者・URL・版・ライセンス・変更内容は関連する調査メモか資料に添える `SOURCE.md` に記録します。[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) の場合はライセンス全文と必要な著作権表示・NOTICE を残し、出力を除いたことを Notebook 内にも明記します。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の論文は著者名、出典、ライセンスへのリンク、変更の有無を記載します。
 
-メンバーへの共有可否が不明な場合は、URL と自分たちの要約を `docs/research/` で共有します。外部コードは実行前に内容・依存関係・外部データ・評価リークを確認します。
+共有可否が不明な原文はコミットせず、URL と自分たちの要約で共有します。外部コードは実行前に内容・依存関係・外部データ・評価リークを確認します。
 
 ### 複数件の取得
 
