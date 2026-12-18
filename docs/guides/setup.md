@@ -27,17 +27,15 @@ clone したリポジトリのルートでエージェントを起動します�
 
 ### 参考資料の保存
 
-派生した Private リポジトリでは、チームで共有できる資料を `references/` に直接保存し、Git で管理します。
+チームで共有できる資料は、出典 URL と著者が分かる形で `references/` に保存します。
 
-| 資料 | 保存先 | 確認すること |
+| 資料 | 保存先 | 取り扱い |
 |---|---|---|
-| 公開 Notebook | `references/notebooks/<owner>/<notebook>/v<version>/` | Kaggle の License 欄、引用元の条件、出力やコードに含まれるデータ・秘密情報 |
-| Discussion | `references/discussions/<topic-id>.json` | 本文・返信の共有条件、取得日、ページの抜け |
-| 論文 PDF | `references/papers/<論文名やIDと版>/` | その版の共有条件。[arXiv のライセンス](https://info.arxiv.org/help/license/index.html) は論文ごとに確認する |
+| 公開 Notebook | `references/notebooks/<owner>/<notebook>/v<version>/` | セル出力を除き、元のライセンス表示と変更内容を残す |
+| Discussion | `references/discussions/<topic-id>.json` | 本文・返信の転載条件が不明なら URL と要約を共有する |
+| 論文 PDF | `references/papers/<論文名やIDと版>/` | [arXiv などの配布元](https://info.arxiv.org/help/license/index.html) でその版の共有条件を確認する |
 
-著者・URL・版・ライセンス・変更内容は関連する調査メモか資料に添える `SOURCE.md` に記録します。[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) の場合はライセンス全文と必要な著作権表示・NOTICE を残し、出力を除いたことを Notebook 内にも明記します。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の論文は著者名、出典、ライセンスへのリンク、変更の有無を記載します。
-
-共有可否が不明な原文はコミットせず、URL と自分たちの要約で共有します。外部コードは実行前に内容・依存関係・外部データ・評価リークを確認します。
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) の Notebook にはライセンス全文と必要な著作権表示・NOTICE を添えます。[Kaggle 利用規約第 9 条](https://www.kaggle.com/terms) は Discussion 全体に同じライセンスを付与していません。
 
 ### 複数件の取得
 
@@ -56,10 +54,10 @@ Kaggle CLI 2.2.5 では一覧と本文の取得を分けます。複数件を調
 kaggle kernels list --competition <slug> --kernel-type notebook --sort-by voteCount --page-size 20
 kaggle kernels pull <owner>/<notebook>/<version> -p references/notebooks/<owner>/<notebook>/v<version> -m
 
-# 取得した Notebookからセル出力を除去（指定ファイルを上書き）
+# 取得した Notebook からセル出力を除去（指定ファイルを上書き）
 uvx nbstripout references/notebooks/<owner>/<notebook>/v<version>/<notebook>.ipynb
 
-# コンペの Discussion（numeric ID を指定）
+# コンペの Discussion（本文・返信を共有できる場合のみ JSON を保存）
 kaggle competitions topics list <slug> --sort-by top --page-size 20
 kaggle competitions topics show <slug>/<topic-id> --format json > references/discussions/<topic-id>.json
 

@@ -2,15 +2,9 @@
 
 [Lab Submit](../../.github/workflows/lab-submit.yml) は Slurm がジョブを受理したら終了します。**Actions の成功は投入成功を意味します。** 実験の進捗と結果は [MLflow](tracking.md) で確認します。SSH や Slurm Web UI は不要です。
 
-## 初期設定
-
-- 管理者は Organization の Runner group で許可する Private リポジトリだけを選び、対象の Linux Runner に `lab-gpu` ラベルを設定します。Workflow は Private 限定です。ラベルは実行先の指定で、アクセス制御は Runner group が担います。
-- 同じ Linux アカウントとホームを使う Runner に `git`、`python3`、`uv`、Slurm CLI が必要です。データは一度準備すれば、同じリポジトリの全ジョブで再利用できます。
-- 実験コードはこのアカウントの認証情報や他の実験にアクセスできます。信頼できる人とコードに限定し、引数・ログに秘密値を出さないでください。ログはリポジトリの閲覧者にも見えます。
-
 ## データの準備
 
-研究室の実行アカウントが対象データにアクセスできる場合、[取得設定](../../configs/datasets.toml) を push してから次を一度投入します。固定 GPU 枠を使うため、管理者が事前に配置した場合は不要です。
+データは同じコンペの全ジョブで再利用します。研究室の実行アカウントが対象データにアクセスできる場合、[取得設定](../../configs/datasets.toml) を push してから次を一度投入します。固定 GPU 枠を使うため、管理者が事前に配置した場合は不要です。
 
 ```bash
 gh workflow run lab-submit.yml --ref main -f script=scripts/download_data.py -f args_json='["--only","raw,features"]'
@@ -19,6 +13,8 @@ gh workflow run lab-submit.yml --ref main -f script=scripts/download_data.py -f 
 この準備処理は MLflow Run を作成しません。学習前に管理者が取得完了を確認します。メンバーの個人トークンは Actions に渡しません。
 
 ## 投入
+
+実験はチーム共通の Linux アカウントで動きます。信頼できるコミットだけを実行し、引数やログに認証情報を含めないでください。
 
 GitHub の Actions → Lab Submit → Run workflow か、push 後に次を実行します。投入スクリプトは Workflow のブランチ、実験コードは指定した完全な SHA（省略時は Workflow と同じコミット）から読みます。
 
