@@ -23,6 +23,7 @@ Thumbs.db
 kaggle.json
 access_token
 rclone.conf*
+drive.json
 .colab-cli*
 credentials*.json
 client_secret*.json
